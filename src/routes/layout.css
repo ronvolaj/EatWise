@@ -2437,6 +2437,17 @@ select {
   color: #c2540a !important;
 }
 
+/* Status badge in dark mode: dark background instead of a bright one */
+.dark .positive {
+  background: #16331f;
+  color: #4ade80 !important;
+}
+
+.dark .positive.warn {
+  background: #3a2410;
+  color: #fb923c !important;
+}
+
 .bar-chart {
   height: 170px;
   display: flex;
