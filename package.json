@@ -9,7 +9,8 @@
 		"preview": "vite preview",
 		"prepare": "svelte-kit sync || echo ''",
 		"lint": "prettier --check . && eslint .",
-		"format": "prettier --write ."
+		"format": "prettier --write .",
+		"check:i18n": "node scripts/check-messages.js"
 	},
 	"devDependencies": {
 		"@capacitor/cli": "^8.6.0",
