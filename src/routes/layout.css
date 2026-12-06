@@ -1138,6 +1138,310 @@ select {
   }
 }
 
+/* Splash screen when the app opens */
+.splash {
+  position: relative;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  text-align: center;
+  color: #fff;
+  background: radial-gradient(circle at 50% 38%, #3ddc7a 0, #22c55e 45%, #15803d 100%);
+}
+
+/* Soft light spots that drift in the background */
+.splash-blob {
+  position: absolute;
+  width: 260px;
+  height: 260px;
+  border-radius: 50%;
+  background: rgb(255 255 255 / 0.13);
+  filter: blur(40px);
+  animation: splash-drift 6s ease-in-out infinite alternate;
+}
+
+.splash-blob.one {
+  top: -60px;
+  left: -80px;
+}
+
+.splash-blob.two {
+  right: -90px;
+  bottom: 40px;
+  background: rgb(250 204 21 / 0.16);
+  animation-delay: -3s;
+}
+
+/* Scanner frame with the logo in the middle */
+.splash-scan {
+  position: relative;
+  width: 160px;
+  height: 160px;
+  display: grid;
+  place-items: center;
+}
+
+.corner {
+  position: absolute;
+  width: 34px;
+  height: 34px;
+  border: 0 solid #fff;
+  animation: splash-corner 0.55s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+.corner.top-left {
+  top: 0;
+  left: 0;
+  border-width: 5px 0 0 5px;
+  border-top-left-radius: 14px;
+  --from: -70px, -70px;
+}
+
+.corner.top-right {
+  top: 0;
+  right: 0;
+  border-width: 5px 5px 0 0;
+  border-top-right-radius: 14px;
+  --from: 70px, -70px;
+  animation-delay: 0.06s;
+}
+
+.corner.bottom-left {
+  bottom: 0;
+  left: 0;
+  border-width: 0 0 5px 5px;
+  border-bottom-left-radius: 14px;
+  --from: -70px, 70px;
+  animation-delay: 0.12s;
+}
+
+.corner.bottom-right {
+  right: 0;
+  bottom: 0;
+  border-width: 0 5px 5px 0;
+  border-bottom-right-radius: 14px;
+  --from: 70px, 70px;
+  animation-delay: 0.18s;
+}
+
+.laser {
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  top: 14px;
+  height: 3px;
+  z-index: 2;
+  border-radius: 3px;
+  background: linear-gradient(90deg, transparent, #fff, transparent);
+  box-shadow: 0 0 14px 3px rgb(255 255 255 / 0.7);
+  opacity: 0;
+  animation: splash-laser 0.8s 0.5s ease-in-out both;
+}
+
+.splash-logo {
+  width: 112px;
+  height: 112px;
+  border-radius: 30px;
+  display: grid;
+  place-items: center;
+  background: #fff;
+  box-shadow: 0 18px 40px rgb(0 0 0 / 0.18);
+  animation: splash-pop 0.55s 0.95s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+.splash-logo img {
+  width: 84px;
+  height: auto;
+}
+
+/* Ring that pulses out when the logo appears ("scan successful") */
+.pulse {
+  position: absolute;
+  width: 112px;
+  height: 112px;
+  border-radius: 30px;
+  border: 3px solid #fff;
+  opacity: 0;
+  animation: splash-pulse 0.8s 1.05s ease-out forwards;
+}
+
+.food {
+  position: absolute;
+  font-size: 30px;
+  opacity: 0;
+  animation: splash-burst 1.1s cubic-bezier(0.2, 0.8, 0.3, 1) both;
+}
+
+.splash h1 {
+  margin-top: 26px;
+  color: #fff;
+  font-size: 40px;
+  font-weight: 900;
+  letter-spacing: -0.02em;
+}
+
+.splash h1 span {
+  display: inline-block;
+  animation: splash-letter 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+.splash p {
+  margin-top: 6px;
+  color: rgb(255 255 255 / 0.85);
+  font-size: 16px;
+  font-weight: 600;
+  animation: splash-up 0.5s 1.75s ease-out both;
+}
+
+/* Small white bar at the bottom that fills up */
+.splash-bar {
+  position: absolute;
+  bottom: 70px;
+  width: 120px;
+  height: 4px;
+  border-radius: 4px;
+  overflow: hidden;
+  background: rgb(255 255 255 / 0.3);
+}
+
+.splash-bar span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: #fff;
+  transform-origin: left;
+  animation: splash-load 2.4s ease-in-out both;
+}
+
+/* White circle that grows from the logo and leads into the next page */
+.splash-wipe {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  background: var(--bg);
+  clip-path: circle(0 at 50% 45%);
+  transition: clip-path 0.45s cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+.splash.leaving .splash-wipe {
+  clip-path: circle(150% at 50% 45%);
+}
+
+@keyframes splash-drift {
+  to {
+    transform: translate(40px, 50px) scale(1.15);
+  }
+}
+
+@keyframes splash-corner {
+  from {
+    opacity: 0;
+    transform: translate(var(--from)) scale(0.5);
+  }
+}
+
+@keyframes splash-laser {
+  0% {
+    opacity: 0;
+    top: 14px;
+  }
+
+  15% {
+    opacity: 1;
+  }
+
+  50% {
+    top: calc(100% - 17px);
+  }
+
+  85% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0;
+    top: 14px;
+  }
+}
+
+@keyframes splash-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.3) rotate(-12deg);
+  }
+}
+
+@keyframes splash-pulse {
+  from {
+    opacity: 0.9;
+    transform: scale(1);
+  }
+
+  to {
+    opacity: 0;
+    transform: scale(1.7);
+  }
+}
+
+@keyframes splash-burst {
+  0% {
+    opacity: 0;
+    transform: translate(0, 0) scale(0.2);
+  }
+
+  25% {
+    opacity: 1;
+  }
+
+  70% {
+    opacity: 1;
+    transform: translate(var(--x), var(--y)) scale(1) rotate(20deg);
+  }
+
+  100% {
+    opacity: 0;
+    transform: translate(calc(var(--x) * 1.15), calc(var(--y) * 1.15)) scale(0.8) rotate(30deg);
+  }
+}
+
+@keyframes splash-letter {
+  from {
+    opacity: 0;
+    transform: translateY(24px) scale(0.6);
+  }
+}
+
+@keyframes splash-up {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+
+@keyframes splash-load {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .splash *,
+  .splash-wipe {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .food,
+  .laser,
+  .pulse {
+    display: none;
+  }
+}
+
 /* Navigation and home */
 .bottom-nav {
   height: 78px;
