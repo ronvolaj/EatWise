@@ -931,6 +931,7 @@ select {
   margin-top: 5px;
 }
 
+/* Loading screen after registration */
 .loading-page {
   height: 100%;
   display: flex;
@@ -938,67 +939,202 @@ select {
   align-items: center;
   justify-content: center;
   text-align: center;
-  background: var(--bg);
-  padding: 30px;
+  background: radial-gradient(circle at 50% 30%, #e7fbef 0, var(--bg) 60%);
+  padding: 30px 28px;
 }
 
-.loader-logo {
-  position: absolute;
-  top: 48px;
-  width: 120px;
-  height: auto;
+.dark .loading-page {
+  background: radial-gradient(circle at 50% 30%, #14301f 0, var(--bg) 60%);
 }
 
-.orbit {
-  width: 130px;
-  height: 130px;
-  border-radius: 50%;
-  border: 3px solid #d9f8e3;
+.load-ring {
+  position: relative;
+  width: 148px;
+  height: 148px;
   display: grid;
   place-items: center;
-  margin-bottom: 34px;
-  position: relative;
+  margin-bottom: 30px;
 }
 
-.orbit::before {
-  content: '';
-  width: 52px;
-  height: 52px;
-  border-radius: 16px;
-  background: #22c55e;
-}
-
-.orbit span {
+.load-ring>svg {
   position: absolute;
-  font-size: 34px;
-  animation: orbit 1.7s linear infinite;
+  inset: 0;
+  transform: rotate(-90deg);
 }
 
-@keyframes orbit {
-  from {
-    transform: rotate(0) translateX(64px) rotate(0);
-  }
+.load-ring circle {
+  fill: none;
+  stroke-width: 7;
+}
 
+.load-ring .track {
+  stroke: var(--line);
+}
+
+.load-ring .bar {
+  stroke: #22c55e;
+  stroke-linecap: round;
+  stroke-dasharray: 100;
+  stroke-dashoffset: 100;
+  animation: load-fill 2.4s ease-in-out forwards;
+}
+
+@keyframes load-fill {
   to {
-    transform: rotate(360deg) translateX(64px) rotate(-360deg);
+    stroke-dashoffset: 0;
   }
 }
 
-.loading-page p {
-  margin-top: 12px;
+.load-ring img {
+  width: 82px;
+  height: auto;
+  animation: load-breathe 1.6s ease-in-out infinite alternate;
 }
 
-.loading-message {
-  margin-top: 42px;
+@keyframes load-breathe {
+  to {
+    transform: scale(1.06);
+  }
+}
+
+/* Green check that replaces the logo when everything is ready */
+.load-check {
+  position: absolute;
+  width: 74px;
+  height: 74px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: #22c55e;
+  color: #fff;
+  box-shadow: 0 10px 30px rgb(34 197 94 / 0.35);
+  transform: scale(0);
+  transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.load-check svg {
+  width: 38px;
+  height: 38px;
+  stroke-width: 3;
+}
+
+.loading-page.done .load-check {
+  transform: scale(1);
+}
+
+.loading-page.done .load-ring img {
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+
+.loading-page h1 {
+  font-size: 26px;
+}
+
+.loading-page>p {
+  margin-top: 8px;
+  color: var(--muted);
+}
+
+/* The three steps that tick off one after another */
+.load-steps {
+  width: 100%;
+  max-width: 300px;
+  margin-top: 30px;
+  padding: 6px 16px;
+  list-style: none;
+  text-align: left;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+}
+
+.load-steps li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 11px 0;
+  color: var(--muted);
+  transition: color 0.3s;
+}
+
+.load-steps li+li {
+  border-top: 1px solid var(--line);
+}
+
+.load-steps li.active,
+.load-steps li.finished {
+  color: var(--text);
+}
+
+.load-steps strong {
+  display: block;
+  font-size: 14px;
+}
+
+.load-steps small {
+  display: block;
+  margin-top: 2px;
   color: #18a94c;
-  font-size: 13px;
-  font-weight: 800;
-  animation: pulse 1s infinite alternate;
+  font-weight: 700;
+  animation: load-in 0.3s ease-out;
 }
 
-@keyframes pulse {
+.load-dot {
+  flex: none;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  border: 2px solid var(--line);
+  color: #fff;
+  transition:
+    background 0.3s,
+    border-color 0.3s;
+}
+
+.load-dot svg {
+  width: 14px;
+  height: 14px;
+  stroke-width: 3;
+}
+
+.active .load-dot {
+  border-color: #22c55e;
+  border-top-color: transparent;
+  animation: load-spin 0.8s linear infinite;
+}
+
+.finished .load-dot {
+  background: #22c55e;
+  border-color: #22c55e;
+  animation: load-in 0.3s ease-out;
+}
+
+@keyframes load-spin {
   to {
-    opacity: 0.45;
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes load-in {
+  from {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .load-ring .bar,
+  .load-ring img,
+  .active .load-dot {
+    animation: none;
+  }
+
+  .load-ring .bar {
+    stroke-dashoffset: 0;
   }
 }
 

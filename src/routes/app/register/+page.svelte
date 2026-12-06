@@ -4,7 +4,6 @@
 	import Icon from '../../../lib/components/Icon.svelte';
 	import Logo from '../../../lib/components/Logo.svelte';
 	import logoMark from '../../../lib/assets/logo-mark.png';
-	import logoFull from '../../../lib/assets/logo-full.png';
 	import Ring from '../../../lib/components/Ring.svelte';
 	import MacroBadge from '../../../lib/components/MacroBadge.svelte';
 	import LanguageSwitch from '../../../lib/components/LanguageSwitch.svelte';
@@ -27,7 +26,8 @@
 	let account = $state({ email: '', username: '', password: '', confirm: '' });
 	let showPassword = $state(false);
 	let serverError = $state('');
-	let loadingMessage = $state(0);
+	// Loading screen: 0-2 = step in progress, 3 = everything ready
+	let loadingStep = $state(0);
 
 	const todayDate = new Date().toISOString().split('T')[0];
 	const loadingMessages = [m.register_loading_1(), m.register_loading_2(), m.register_loading_3()];
@@ -97,13 +97,15 @@
 					: m.register_explain_maintain()
 	);
 
-	// Loading screen: rotate the messages, then open Home
+	// Loading screen: tick off one step every 0.8 s, then open Home
 	$effect(() => {
 		if (step !== 9) return;
-		const messageTimer = setInterval(() => (loadingMessage = (loadingMessage + 1) % 3), 700);
-		const doneTimer = setTimeout(() => goto('/app/homepage', { invalidateAll: true }), 2600);
+		const stepTimer = setInterval(() => {
+			if (loadingStep < 3) loadingStep += 1;
+		}, 800);
+		const doneTimer = setTimeout(() => goto('/app/homepage', { invalidateAll: true }), 3400);
 		return () => {
-			clearInterval(messageTimer);
+			clearInterval(stepTimer);
 			clearTimeout(doneTimer);
 		};
 	});
@@ -163,12 +165,38 @@
 {/snippet}
 
 {#if step === 9}
-	<div class="loading-page">
-		<img class="loader-logo" src={logoFull} alt="EatWise" />
-		<div class="orbit"><span>🥑</span></div>
-		<h1>{m.register_loading_title()}</h1>
-		<p>{m.register_loading_text_1()}<br />{m.register_loading_text_2()}</p>
-		<div class="loading-message">{loadingMessages[loadingMessage]}</div>
+	<div class="loading-page" class:done={loadingStep === 3} aria-live="polite">
+		<div class="load-ring">
+			<svg viewBox="0 0 120 120" aria-hidden="true">
+				<circle class="track" cx="60" cy="60" r="54" />
+				<circle class="bar" cx="60" cy="60" r="54" pathLength="100" />
+			</svg>
+			<img src={logoMark} alt="" />
+			<span class="load-check"><Icon name="check" /></span>
+		</div>
+		<h1>
+			{loadingStep === 3
+				? m.register_loading_done({ name: account.username.trim() })
+				: m.register_loading_title()}
+		</h1>
+		<p>{m.register_loading_text_1()}</p>
+		<ul class="load-steps">
+			{#each loadingMessages as text, i (text)}
+				<li class:active={loadingStep === i} class:finished={loadingStep > i}>
+					<span class="load-dot">
+						{#if loadingStep > i}<Icon name="check" />{/if}
+					</span>
+					<div>
+						<strong>{text}</strong>
+						{#if i === 0 && loadingStep > 0}
+							<small>
+								{m.register_loading_kcal({ kcal: nutrition.kcal.toLocaleString(getLocale()) })}
+							</small>
+						{/if}
+					</div>
+				</li>
+			{/each}
+		</ul>
 	</div>
 {:else}
 	<div class="onboarding">
