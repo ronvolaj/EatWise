@@ -214,3 +214,39 @@ export async function setRole(userId, role) {
 	await query('UPDATE users SET role = ? WHERE id = ?', [role, userId]);
 	return {};
 }
+
+// ---------- Forgot password ----------
+const RESET_MINUTES = 30;
+
+export async function createPasswordReset(email, origin) {
+	const user = await queryOne('SELECT id FROM users WHERE email = ?', [email]);
+	if (!user) return null;
+	const token = randomBytes(32).toString('hex');
+	await query('DELETE FROM password_resets WHERE user_id = ?', [user.id]);
+	await query('INSERT INTO password_resets (token_hash, user_id, expires_at) VALUES (?, ?, ?)', [
+		hashToken(token), user.id, Date.now() + RESET_MINUTES * 60 * 1000
+	]);
+	return `${origin}/app/reset?token=${token}`;
+}
+
+export async function checkResetToken(token) {
+	const row = await queryOne(
+		'SELECT user_id FROM password_resets WHERE token_hash = ? AND expires_at > ?',
+		[hashToken(token), Date.now()]
+	);
+	return row !== null;
+}
+
+export async function resetPassword(token, password, confirm) {
+	if (password.length < 6) return { error: m.auth_error_password_short() };
+	if (password !== confirm) return { error: m.auth_error_password_match() };
+	const row = await queryOne(
+		'SELECT user_id FROM password_resets WHERE token_hash = ? AND expires_at > ?',
+		[hashToken(token), Date.now()]
+	);
+	if (!row) return { error: m.reset_error_invalid() };
+	await query('UPDATE users SET password_hash = ? WHERE id = ?', [hashPassword(password), row.user_id]);
+	await query('DELETE FROM password_resets WHERE user_id = ?', [row.user_id]);
+	await query('DELETE FROM sessions WHERE user_id = ?', [row.user_id]);
+	return {};
+}
