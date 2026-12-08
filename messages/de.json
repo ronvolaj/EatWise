@@ -366,5 +366,18 @@
 	"error_kcal_range": "Die Kalorien müssen zwischen 800 und 6.000 liegen.",
 	"error_macro_range": "Die Makroziele müssen zwischen 0 und 1.000 g liegen.",
 	"error_user_missing": "Diesen Benutzer gibt es nicht.",
-	"error_role_missing": "Diese Rolle gibt es nicht."
+	"error_role_missing": "Diese Rolle gibt es nicht.",
+		"login_forgot": "Passwort vergessen?",
+	"forgot_title": "Passwort vergessen",
+	"forgot_subtitle": "Wir schicken dir einen Link, um ein neues Passwort zu setzen",
+	"forgot_button": "Link senden",
+	"forgot_sent": "Wenn es ein Konto mit dieser E-Mail gibt, haben wir dir einen Link geschickt. Er ist 30 Minuten gültig.",
+	"forgot_back": "Zurück zur Anmeldung",
+	"reset_title": "Neues Passwort",
+	"reset_subtitle": "Wähle ein neues Passwort für dein Konto",
+	"reset_password": "Neues Passwort",
+	"reset_confirm": "Passwort wiederholen",
+	"reset_button": "Passwort speichern",
+	"reset_done": "Dein Passwort wurde geändert. Bitte melde dich an.",
+	"reset_error_invalid": "Dieser Link ist ungültig oder abgelaufen. Bitte fordere einen neuen an."
 }
