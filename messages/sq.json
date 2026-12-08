@@ -366,5 +366,18 @@
 	"error_kcal_range": "Kaloritë duhet të jenë midis 800 dhe 6.000.",
 	"error_macro_range": "Objektivat e makrove duhet të jenë midis 0 dhe 1.000 g.",
 	"error_user_missing": "Ky përdorues nuk ekziston.",
-	"error_role_missing": "Ky rol nuk ekziston."
+	"error_role_missing": "Ky rol nuk ekziston.",
+	"login_forgot": "Ke harruar fjalëkalimin?",
+	"forgot_title": "Harrove fjalëkalimin",
+	"forgot_subtitle": "Do të të dërgojmë një link për të vendosur një fjalëkalim të ri",
+	"forgot_button": "Dërgo linkun",
+	"forgot_sent": "Nëse ekziston një llogari me këtë e-mail, të kemi dërguar një link. Ai është i vlefshëm për 30 minuta.",
+	"forgot_back": "Kthehu te hyrja",
+	"reset_title": "Fjalëkalim i ri",
+	"reset_subtitle": "Zgjidh një fjalëkalim të ri për llogarinë tënde",
+	"reset_password": "Fjalëkalimi i ri",
+	"reset_confirm": "Përsërit fjalëkalimin",
+	"reset_button": "Ruaj fjalëkalimin",
+	"reset_done": "Fjalëkalimi yt u ndryshua. Të lutem hyr.",
+	"reset_error_invalid": "Ky link është i pavlefshëm ose ka skaduar. Të lutem kërko një të ri."
 }
