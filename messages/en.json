@@ -366,5 +366,18 @@
 	"error_kcal_range": "Calories must be between 800 and 6,000.",
 	"error_macro_range": "Macro targets must be between 0 and 1,000 g.",
 	"error_user_missing": "This user does not exist.",
-	"error_role_missing": "This role does not exist."
+	"error_role_missing": "This role does not exist.",
+	"login_forgot": "Forgot password?",
+	"forgot_title": "Forgot password",
+	"forgot_subtitle": "We will send you a link to set a new password",
+	"forgot_button": "Send link",
+	"forgot_sent": "If an account with this e-mail exists, we have sent you a link. It is valid for 30 minutes.",
+	"forgot_back": "Back to sign in",
+	"reset_title": "New password",
+	"reset_subtitle": "Choose a new password for your account",
+	"reset_password": "New password",
+	"reset_confirm": "Repeat password",
+	"reset_button": "Save password",
+	"reset_done": "Your password was changed. Please sign in.",
+	"reset_error_invalid": "This link is invalid or expired. Please request a new one."
 }
