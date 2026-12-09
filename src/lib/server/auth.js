@@ -245,7 +245,7 @@ export async function resetPassword(token, password, confirm) {
 		[hashToken(token), Date.now()]
 	);
 	if (!row) return { error: m.reset_error_invalid() };
-	await query('UPDATE users SET password_hash = ? WHERE id = ?', [hashPassword(password), row.user_id]);
+	await query('UPDATE users SET password_hash = ? WHERE id = ?', [await hashPassword(password), row.user_id]);
 	await query('DELETE FROM password_resets WHERE user_id = ?', [row.user_id]);
 	await query('DELETE FROM sessions WHERE user_id = ?', [row.user_id]);
 	return {};
