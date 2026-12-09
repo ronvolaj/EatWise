@@ -15,7 +15,7 @@ function readEnvFile() {
 	return values;
 }
 
-const env = { ...readEnvFile(), ...process.env };
+export const env = { ...readEnvFile(), ...process.env };
 
 // The connection settings (also used by scripts/db-setup.js)
 export const dbConfig = {
