@@ -37,6 +37,7 @@
 	</label>
 
 	{#if form?.error}<p class="form-error" role="alert">{form.error}</p>{/if}
+	<a class="text-link" href="/app/forgot">{m.login_forgot()}</a>
 
 	<button class="button primary">{m.common_sign_in()}</button>
 	<a class="text-link" href="/app/register"
