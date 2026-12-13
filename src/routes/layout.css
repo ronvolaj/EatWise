@@ -3697,6 +3697,6 @@ html.lang-changing .phone * {
   }
 
   .phone:has(.splash)::before {
-    display: none;
+    background: rgb(255 255 255 / 0.15);
   }
 }
