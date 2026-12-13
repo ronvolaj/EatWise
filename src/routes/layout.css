@@ -3744,3 +3744,37 @@ html.lang-changing .phone * {
     padding-bottom: calc(12px + var(--bottom));
   }
 }
+
+/* Short "reload" animation when the language changes */
+.app-scroll,
+.onboarding {
+  transition: opacity 0.3s, filter 0.3s, transform 0.3s;
+}
+
+.phone.lang-out .app-scroll,
+.phone.lang-out .onboarding {
+  opacity: 0.6;
+  filter: blur(6px);
+  transform: scale(0.97);
+}
+
+.phone.lang-out::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: 60;
+  width: 46px;
+  height: 46px;
+  margin: -23px;
+  border: 4px solid #22c55e33;
+  border-top-color: #22c55e;
+  border-radius: 50%;
+  animation: lang-spin 0.7s linear infinite;
+}
+
+@keyframes lang-spin {
+  to {
+    transform: rotate(1turn);
+  }
+}
