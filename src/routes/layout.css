@@ -3590,15 +3590,25 @@ select {
   margin-top: 14px;
 }
 
-@media (max-width: 440px) {
+@media (max-width: 500px) {
+
+  /* Keep the app clear of the status bar and the home bar (iOS and Android) */
   .stage {
-    padding: 0;
+    height: 100dvh;
+    min-height: 0;
+    grid-template-columns: 100%;
+    grid-template-rows: minmax(0, 1fr);
+    padding: var(--safe-area-inset-top, env(safe-area-inset-top, 0px)) 0 var(--safe-area-inset-bottom, env(safe-area-inset-bottom, 0px));
+    background: #f7f8fa;
+  }
+
+  .stage:has(.phone.dark) {
+    background: #0f1115;
   }
 
   .phone {
     width: 100vw;
-    height: 100vh;
-    height: 100dvh;
+    height: 100%;
     border-radius: 0;
     box-shadow: none;
   }
