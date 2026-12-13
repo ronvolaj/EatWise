@@ -3617,3 +3617,10 @@ select {
 * {
   touch-action: pan-x pan-y;
 }
+
+/* The loading screen fills the whole display */
+@media (max-width: 500px) {
+  .stage:has(.splash) {
+    padding: 0;
+  }
+}
