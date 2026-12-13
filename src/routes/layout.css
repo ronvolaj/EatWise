@@ -3624,3 +3624,21 @@ select {
     padding: 0;
   }
 }
+
+/* Foods without emojis */
+.food-emoji,
+.food-hero>span,
+.diary-entry>span,
+.modal-title>div>span,
+form.scan-result>span {
+  display: none;
+}
+
+/* The rows no longer need a column for the emoji */
+.food-row {
+  grid-template-columns: 1fr auto;
+}
+
+.diary-entry {
+  grid-template-columns: 1fr auto 18px;
+}
