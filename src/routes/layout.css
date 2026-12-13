@@ -3700,3 +3700,47 @@ html.lang-changing .phone * {
     background: rgb(255 255 255 / 0.15);
   }
 }
+
+/* The menu reaches the bottom edge of the display */
+@media (max-width: 500px) {
+  .stage {
+    padding-bottom: 0;
+  }
+
+  .phone {
+    --bottom: var(--safe-area-inset-bottom, env(safe-area-inset-bottom, 0px));
+  }
+
+  .bottom-nav {
+    height: calc(64px + var(--bottom));
+    padding-bottom: var(--bottom);
+  }
+
+  .app-scroll {
+    padding-bottom: calc(78px + var(--bottom));
+  }
+
+  .app-scroll.no-nav {
+    padding-bottom: var(--bottom);
+  }
+
+  .fab {
+    bottom: calc(76px + var(--bottom));
+  }
+
+  .quick-menu {
+    bottom: calc(136px + var(--bottom));
+  }
+
+  .onboarding {
+    padding-bottom: calc(100px + var(--bottom));
+  }
+
+  .onboarding-footer {
+    padding-bottom: calc(22px + var(--bottom));
+  }
+
+  .modal-backdrop {
+    padding-bottom: calc(12px + var(--bottom));
+  }
+}
