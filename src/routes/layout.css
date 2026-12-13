@@ -3642,3 +3642,61 @@ form.scan-result>span {
 .diary-entry {
   grid-template-columns: 1fr auto 18px;
 }
+
+/* No fade-in while the language changes */
+html.lang-changing .phone * {
+  animation-duration: 0s !important;
+}
+
+/* Blurred bar at the top: the page scrolls underneath it */
+@media (max-width: 500px) {
+  .stage {
+    padding-top: 0;
+  }
+
+  .phone {
+    --top: var(--safe-area-inset-top, env(safe-area-inset-top, 0px));
+  }
+
+  .phone::before {
+    content: '';
+    position: absolute;
+    inset: 0 0 auto;
+    height: var(--top);
+    z-index: 30;
+    pointer-events: none;
+    background: color-mix(in srgb, var(--bg) 40%, transparent);
+    -webkit-backdrop-filter: blur(18px);
+    backdrop-filter: blur(18px);
+  }
+
+  .app-scroll {
+    padding-top: var(--top);
+  }
+
+  .onboarding {
+    padding-top: calc(var(--top) + 22px);
+  }
+
+  .toast,
+  .loading-bar {
+    margin-top: var(--top);
+  }
+
+  /* The dark scan screen goes up to the top edge */
+  .app-scroll:has(.scan-screen) {
+    padding-top: 0;
+  }
+
+  .scan-top {
+    padding-top: calc(var(--top) + 22px);
+  }
+
+  .phone:has(.scan-screen)::before {
+    background: rgb(255 255 255 / 0.35);
+  }
+
+  .phone:has(.splash)::before {
+    display: none;
+  }
+}
