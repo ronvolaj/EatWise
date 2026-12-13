@@ -4,5 +4,6 @@
 	"webDir": "capacitor-shell",
 	"server": {
 		"url": "https://eat-wise-woad.vercel.app"
-	}
+	},
+	"backgroundColor": "#f7f8fa"
 }
