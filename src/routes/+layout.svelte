@@ -5,6 +5,7 @@
 	import { navigating, page } from '$app/state';
 	import BottomNav from '../lib/components/BottomNav.svelte';
 	import Icon from '../lib/components/Icon.svelte';
+	import { Capacitor, SystemBars, SystemBarsStyle } from '@capacitor/core';
 
 	// data.user and data.flash come from +layout.server.js
 	let { data, children } = $props();
@@ -25,6 +26,13 @@
 		const timer = setTimeout(() => (toast = ''), 2200);
 		return () => clearTimeout(timer);
 	});
+
+	// Clock and battery: white text in the dark theme, black text in the light theme
+	$effect(() => {
+		if (!Capacitor.isNativePlatform()) return;
+		const style = data.user?.theme === 'dark' ? SystemBarsStyle.Dark : SystemBarsStyle.Light;
+		SystemBars.setStyle({ style });
+	});
 </script>
 
 <svelte:head>
@@ -35,16 +43,17 @@
 	<div class="phone" class:dark={data.user?.theme === 'dark'}>
 		<!-- Thin green bar at the top while the next page loads -->
 		{#if navigating.to}<div class="loading-bar"></div>{/if}
-		{#if fullScreen}
-			{@render children()}
-		{:else}
-			<div class="app-scroll" class:no-nav={!showNav}>{@render children()}</div>
+		{#key data.locale}
+			{#if fullScreen}
+				{@render children()}
+			{:else}
+				<div class="app-scroll" class:no-nav={!showNav}>{@render children()}</div>
 
-			{#if showNav}
-				<BottomNav {path} />
+				{#if showNav}
+					<BottomNav {path} />
+				{/if}
 			{/if}
-		{/if}
-
+		{/key}
 		{#if toast}
 			<div class="toast" role="status"><Icon name="check" />{toast}</div>
 		{/if}
