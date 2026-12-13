@@ -3613,3 +3613,7 @@ select {
     box-shadow: none;
   }
 }
+
+* {
+  touch-action: pan-x pan-y;
+}
