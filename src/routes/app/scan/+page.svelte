@@ -4,6 +4,7 @@
 	import Icon from '../../../lib/components/Icon.svelte';
 	import { cameraErrorMessage, capturePhoto, openCamera } from '../../../lib/camera.js';
 	import { scanBarcode } from '../../../lib/barcode.js';
+	import { watchForBarcode } from '../../../lib/autoscan.js';
 	import { MEALS, round } from '../../../lib/nutrition.js';
 	import { m } from '../../../lib/paraglide/messages.js';
 
@@ -76,6 +77,12 @@
 			stopped = true;
 			stopCamera();
 		};
+	});
+
+	// Automatic scan: as soon as the live image shows a barcode or QR code, look it up
+	$effect(() => {
+		if (data.mode !== 'barcode' || !cameraOn || !video) return;
+		return watchForBarcode(video, (code) => goto(`/app/scan?code=${encodeURIComponent(code)}`));
 	});
 
 	// Shutter button: take a picture of the live camera image
